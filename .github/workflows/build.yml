@@ -61,6 +61,26 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Add H app icon
+        run: |
+          ICON_DIR="$PROJECT_DIR/app/src/main/res/mipmap-anydpi"
+          mkdir -p "$ICON_DIR"
+
+          cat > "$ICON_DIR/ic_launcher.xml" <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="48dp"
+              android:height="48dp"
+              android:viewportWidth="48"
+              android:viewportHeight="48">
+              <path
+                  android:fillColor="#14213D"
+                  android:pathData="M0,0h48v48h-48z" />
+              <path
+                  android:fillColor="#FFFFFF"
+                  android:pathData="M12,10h6v11h12v-11h6v28h-6v-11h-12v11h-6z" />
+          </vector>
+          EOF
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
